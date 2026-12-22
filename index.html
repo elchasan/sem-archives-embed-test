@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Embed test: SEM sound archives directory</title>
+<style>
+  :root{--accent:#8c001a;--ink:#333;--muted:#5f6060;--rule:#dcdcdc}
+  body{font-family:Roboto,system-ui,sans-serif;color:var(--ink);margin:0;line-height:1.55}
+  main{padding:2.5rem 1.5rem 4rem;max-width:60rem}
+  h1{font-size:1.6rem;margin:0 0 .5rem}
+  h2{font-size:1.15rem;margin:2.2rem 0 .5rem;color:var(--accent)}
+  p,ol,ul{max-width:38rem}
+  li{margin:.3rem 0}
+  .muted{color:var(--muted)}
+  pre{background:#f6f6f6;border:1px solid var(--rule);border-radius:4px;padding:.8rem 1rem;max-width:44rem;white-space:pre-wrap;word-break:break-all;font-size:.85rem}
+  button{font:inherit;font-size:.85rem;background:var(--accent);color:#fff;border:0;border-radius:3px;padding:.35rem .8rem;cursor:pointer}
+  .demo{border:1px dashed var(--rule);padding:1rem 1.25rem;max-width:48rem;margin-top:.5rem}
+  .demo-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0}
+</style>
+</head>
+<body>
+<main>
+  <h1>Embed test for the SEM sound archives directory</h1>
+  <p class="muted">A five-minute check of whether an SEM page can show content loaded from outside. Everything here is a stand-in; no real archive data.</p>
+
+  <h2>Steps</h2>
+  <ol>
+    <li>On an <strong>unpublished or test page</strong>, switch the editor to HTML/source view and paste <strong>Snippet A</strong>. Save.</li>
+    <li>View the page. You should see a maroon <strong>“Embed works”</strong> label and a three-row table.</li>
+    <li>Open the page in the editor again, change any word, and <strong>save a second time</strong>. Check it still appears.</li>
+    <li>Open the page on a <strong>phone</strong>.</li>
+    <li>Paste <strong>Snippet B</strong> (an iframe) below it, save, and check whether a line reading “Iframe works” appears.</li>
+  </ol>
+  <p>Please send back: yes/no for steps 2–5, the test page’s URL, and a screenshot if anything looks wrong. If the editor changes the code after saving, copying what it saved back to us helps too.</p>
+
+  <h2>Snippet A: script embed</h2>
+  <pre id="snipA"></pre>
+  <button type="button" data-copy="snipA">Copy snippet A</button>
+
+  <h2>Snippet B: iframe</h2>
+  <pre id="snipB"></pre>
+  <button type="button" data-copy="snipB">Copy snippet B</button>
+
+  <h2>What it should look like</h2>
+  <p class="muted">This is snippet A running on this page.</p>
+  <div class="demo">
+    <p class="demo-label">Preview</p>
+    <div id="sem-archives-test"></div>
+  </div>
+
+  <h2>What the test is checking</h2>
+  <ul>
+    <li>Step 2: the page keeps a <code>&lt;script&gt;</code> tag. That is how the real directory would load and update itself without anyone editing the SEM page.</li>
+    <li>Step 3: some editors remove scripts the second time a page is saved.</li>
+    <li>Step 5: an iframe is the fallback if scripts are removed.</li>
+  </ul>
+  <p class="muted">The script only writes inside its own box, loads one small file from this same address, and sets no cookies.</p>
+</main>
+<script>
+  (function () {
+    var base = location.href.replace(/[#?].*$/, "").replace(/[^\/]*$/, "");
+    document.getElementById("snipA").textContent =
+      '<div id="sem-archives-test"></div>\n<script src="' + base + 'embed-test.js" defer></scr' + 'ipt>';
+    document.getElementById("snipB").textContent =
+      '<iframe src="' + base + 'iframe.html" title="Embed test" width="100%" height="80" style="border:0"></iframe>';
+    document.querySelectorAll("[data-copy]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent)
+          .then(function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy snippet " + b.dataset.copy.slice(-1); }, 1500); });
+      });
+    });
+  })();
+</script>
+<script src="embed-test.js" defer></script>
+</body>
+</html>

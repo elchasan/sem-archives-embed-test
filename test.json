@@ -1,0 +1,9 @@
+{
+  "build": "2026-12-18-test",
+  "note": "Invented stand-in records for an embed test. Not real archives.",
+  "archives": [
+    {"name": "Example Valley Folk Sound Archive (test)", "type": "Community archive", "city": "Sampletown", "country": "Ireland"},
+    {"name": "Placeholder University Ethnomusicology Archive (test)", "type": "University archive", "city": "Testville", "country": "Ghana"},
+    {"name": "Demo National Sound Collection (test)", "type": "National library", "city": "Exampleford", "country": "Australia"}
+  ]
+}
